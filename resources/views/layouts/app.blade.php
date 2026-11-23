@@ -10,11 +10,15 @@
         @media (min-width: 992px) {
             .sidebar-wrapper {
                 width: 260px;
-                min-height: 100vh;
+                height: 100vh;
                 position: fixed;
                 top: 0;
                 left: 0;
                 z-index: 1030;
+                overflow-y: auto;
+            }
+            .sidebar-wrapper .offcanvas-body {
+                flex-grow: 1 !important;
             }
             .main-wrapper {
                 margin-left: 260px;
@@ -23,7 +27,7 @@
         .sidebar-nav .nav-link {
             color: #495057;
             border-radius: 0.5rem;
-            padding: 0.6rem 0.9rem;
+            padding: 0.5rem 0.85rem;
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -88,7 +92,7 @@
         </div>
 
         {{-- Daftar Menu Utama --}}
-        <div class="offcanvas-body flex-column justify-content-between p-3 overflow-y-auto">
+        <div class="offcanvas-body flex-column justify-content-between p-3">
             <ul class="nav flex-column gap-1 sidebar-nav">
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
@@ -167,9 +171,9 @@
             </ul>
 
             {{-- Info Pengguna & Tombol Logout --}}
-            <div class="border-top pt-3 mt-4">
-                <div class="d-flex align-items-center gap-2 mb-3 px-1">
-                    <div class="bg-secondary-subtle text-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex align-items-center gap-2 mb-2 px-1">
+                    <div class="bg-secondary-subtle text-secondary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 34px; height: 34px;">
                         <i class="bi bi-person-fill"></i>
                     </div>
                     <div class="overflow-hidden">
