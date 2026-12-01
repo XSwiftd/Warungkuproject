@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StockInController;
 use Illuminate\Support\Facades\Route;
 
 // Arahkan halaman utama ke halaman login
@@ -27,4 +30,20 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+
+    // STR-002: Manajemen Kategori dan Produk
+    Route::resource('categories', CategoryController::class)->except(['show']);
+    Route::resource('products', ProductController::class);
+
+    // STR-003: Pencatatan Barang Masuk, Koreksi, Penyesuaian Stok, dan Riwayat Mutasi
+    Route::prefix('stock-ins')->name('stock-ins.')->group(function () {
+        Route::get('/', [StockInController::class, 'index'])->name('index');
+        Route::get('/create', [StockInController::class, 'create'])->name('create');
+        Route::post('/', [StockInController::class, 'store'])->name('store');
+        Route::get('/adjustment', [StockInController::class, 'createAdjustment'])->name('adjustment.create');
+        Route::post('/adjustment', [StockInController::class, 'storeAdjustment'])->name('adjustment.store');
+        Route::get('/mutations', [StockInController::class, 'mutations'])->name('mutations');
+        Route::get('/{stockIn}/edit', [StockInController::class, 'edit'])->name('edit');
+        Route::put('/{stockIn}', [StockInController::class, 'update'])->name('update');
+    });
 });
