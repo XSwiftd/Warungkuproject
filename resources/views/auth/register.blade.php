@@ -17,7 +17,7 @@
                 id="owner_name"
                 name="owner_name"
                 value="{{ old('owner_name') }}"
-                placeholder="Contoh: Budi Santoso"
+                placeholder="Contoh: Ali Akbar"
                 required
                 autofocus
             >
@@ -73,7 +73,7 @@
             @enderror
         </div>
 
-        <div class="mb-4">
+        <div class="mb-3">
             <label for="password_confirmation" class="form-label fw-semibold small">Konfirmasi Password</label>
             <input
                 type="password"
@@ -83,6 +83,48 @@
                 placeholder="Ulangi password di atas"
                 required
             >
+        </div>
+
+        <hr class="my-3">
+        <p class="text-muted small mb-2">
+            <i class="bi bi-shield-lock me-1 text-primary"></i>
+            <strong>Pemulihan Akun:</strong> Digunakan jika Anda lupa password di kemudian hari.
+        </p>
+
+        <div class="mb-3">
+            <label for="security_question" class="form-label fw-semibold small">Pertanyaan Keamanan</label>
+            <select
+                class="form-select @error('security_question') is-invalid @enderror"
+                id="security_question"
+                name="security_question"
+                required
+            >
+                <option value="" disabled {{ old('security_question') ? '' : 'selected' }}>-- Pilih salah satu pertanyaan --</option>
+                @foreach ($questions as $question)
+                    <option value="{{ $question }}" {{ old('security_question') === $question ? 'selected' : '' }}>
+                        {{ $question }}
+                    </option>
+                @endforeach
+            </select>
+            @error('security_question')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-4">
+            <label for="security_answer" class="form-label fw-semibold small">Jawaban Keamanan</label>
+            <input
+                type="text"
+                class="form-control @error('security_answer') is-invalid @enderror"
+                id="security_answer"
+                name="security_answer"
+                value="{{ old('security_answer') }}"
+                placeholder="Masukkan jawaban singkat yang mudah diingat"
+                required
+            >
+            @error('security_answer')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
         </div>
 
         <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">

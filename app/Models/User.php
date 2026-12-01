@@ -12,6 +12,17 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Daftar pilihan pertanyaan keamanan untuk pemulihan password.
+     */
+    public const SECURITY_QUESTIONS = [
+        'Apa nama hewan peliharaan pertama Anda?',
+        'Di kota mana Anda dilahirkan?',
+        'Siapa nama guru favorit Anda saat sekolah dasar?',
+        'Apa makanan tradisional favorit Anda?',
+        'Siapa nama panggilan masa kecil Anda?',
+    ];
+
+    /**
      * Kolom yang diizinkan untuk diisi secara massal (mass assignment).
      */
     protected $fillable = [
@@ -21,6 +32,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'security_question',
+        'security_answer',
     ];
 
     /**
@@ -28,17 +41,19 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
+        'security_answer',
         'remember_token',
     ];
 
     /**
-     * Konversi tipe data otomatis (standar Laravel 13).
+     * Konversi tipe data otomatis.
      */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'security_answer' => 'hashed',
         ];
     }
 

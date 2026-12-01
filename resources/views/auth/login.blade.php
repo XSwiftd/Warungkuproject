@@ -6,6 +6,14 @@
     <h2 class="h5 fw-bold text-dark mb-1">Selamat Datang Kembali</h2>
     <p class="text-muted small mb-4">Masuk menggunakan username dan password toko Anda.</p>
 
+    @if (session('lockout_seconds'))
+        <div class="alert alert-warning border-warning-subtle small" id="lockoutAlert" role="alert">
+            <i class="bi bi-lock-fill me-1"></i>
+            Akses login sementara dikunci karena terlalu banyak percobaan gagal.
+            Silakan tunggu <strong id="countdown">{{ session('lockout_seconds') }}</strong> detik.
+        </div>
+    @endif
+
     <form method="POST" action="{{ route('login') }}" novalidate>
         @csrf
 
@@ -27,7 +35,10 @@
         </div>
 
         <div class="mb-3">
-            <label for="password" class="form-label fw-semibold small">Password</label>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="password" class="form-label fw-semibold small mb-0">Password</label>
+                <a href="{{ route('password.request') }}" class="text-decoration-none small">Lupa password?</a>
+            </div>
             <input
                 type="password"
                 class="form-control @error('password') is-invalid @enderror"
@@ -48,8 +59,16 @@
             </label>
         </div>
 
-        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
+        <button
+            type="submit"
+            id="loginBtn"
+            class="btn btn-primary w-100 py-2 fw-semibold"
+            {{ session('lockout_seconds') ? 'disabled' : '' }}
+        >
+            <i class="bi bi-box-arrow-in-right me-1"></i>
+            <span id="loginBtnText">
+                {{ session('lockout_seconds') ? 'Tunggu (' . session('lockout_seconds') . ' dtk)' : 'Masuk' }}
+            </span>
         </button>
     </form>
 
@@ -59,4 +78,33 @@
         Belum mendaftarkan warung Anda?
         <a href="{{ route('register') }}" class="text-decoration-none fw-semibold">Daftar toko baru</a>
     </p>
+
+    @if (session('lockout_seconds'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                let remaining = {{ (int) session('lockout_seconds') }};
+                const countdownEl = document.getElementById('countdown');
+                const loginBtn = document.getElementById('loginBtn');
+                const loginBtnText = document.getElementById('loginBtnText');
+                const lockoutAlert = document.getElementById('lockoutAlert');
+
+                const timer = setInterval(function () {
+                    remaining--;
+                    if (remaining > 0) {
+                        if (countdownEl) countdownEl.textContent = remaining;
+                        if (loginBtnText) loginBtnText.textContent = 'Tunggu (' + remaining + ' dtk)';
+                    } else {
+                        clearInterval(timer);
+                        if (loginBtn) loginBtn.disabled = false;
+                        if (loginBtnText) loginBtnText.textContent = 'Masuk';
+                        if (lockoutAlert) {
+                            lockoutAlert.classList.remove('alert-warning');
+                            lockoutAlert.classList.add('alert-info');
+                            lockoutAlert.innerHTML = '<i class="bi bi-unlock-fill me-1"></i> Waktu tunggu selesai. Silakan coba masuk kembali.';
+                        }
+                    }
+                }, 1000);
+            });
+        </script>
+    @endif
 @endsection
