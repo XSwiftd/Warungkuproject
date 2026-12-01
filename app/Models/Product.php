@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
@@ -54,6 +55,22 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Satu produk dapat memiliki banyak catatan barang masuk.
+     */
+    public function stockIns(): HasMany
+    {
+        return $this->hasMany(StockIn::class);
+    }
+
+    /**
+     * Satu produk dapat memiliki banyak catatan riwayat mutasi stok.
+     */
+    public function stockMutations(): HasMany
+    {
+        return $this->hasMany(StockMutation::class);
     }
 
     /**

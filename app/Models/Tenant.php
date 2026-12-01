@@ -39,4 +39,20 @@ class Tenant extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    /**
+     * Satu toko dapat memiliki banyak catatan barang masuk.
+     */
+    public function stockIns(): HasMany
+    {
+        return $this->hasMany(StockIn::class);
+    }
+
+    /**
+     * Satu toko dapat memiliki banyak catatan mutasi stok.
+     */
+    public function stockMutations(): HasMany
+    {
+        return $this->hasMany(StockMutation::class);
+    }
 }
