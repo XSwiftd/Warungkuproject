@@ -80,4 +80,53 @@ class Product extends Model
     {
         return $query->where('tenant_id', $tenantId);
     }
+
+    /**
+     * Scope untuk produk dengan stok menipis atau habis (stock <= min_stock).
+     */
+    public function scopeLowStock(Builder $query): Builder
+    {
+        return $query->whereColumn('stock', '<=', 'min_stock');
+    }
+
+    /**
+     * Scope khusus untuk produk yang stoknya benar-benar habis (stock = 0).
+     */
+    public function scopeOutOfStock(Builder $query): Builder
+    {
+        return $query->where('stock', 0);
+    }
+
+    /**
+     * Scope khusus untuk produk yang stoknya menipis tetapi belum habis (0 < stock <= min_stock).
+     */
+    public function scopeWarningStock(Builder $query): Builder
+    {
+        return $query->where('stock', '>', 0)
+            ->whereColumn('stock', '<=', 'min_stock');
+    }
+
+    /**
+     * Mengecek apakah stok produk sudah habis.
+     */
+    public function isOutOfStock(): bool
+    {
+        return $this->stock === 0;
+    }
+
+    /**
+     * Mengecek apakah stok produk sudah mencapai atau di bawah batas minimum.
+     */
+    public function isLowStock(): bool
+    {
+        return $this->stock <= $this->min_stock;
+    }
+
+    /**
+     * Menghitung selisih kekurangan stok terhadap batas minimum.
+     */
+    public function stockDeficit(): int
+    {
+        return max(0, $this->min_stock - $this->stock);
+    }
 }

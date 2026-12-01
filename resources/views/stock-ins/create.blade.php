@@ -43,7 +43,7 @@
                                     data-price="{{ (float) $product->purchase_price }}"
                                     data-stock="{{ $product->stock }}"
                                     data-unit="{{ $product->unit }}"
-                                    {{ (string) old('product_id') === (string) $product->id ? 'selected' : '' }}
+                                    {{ (string) old('product_id', request('product_id')) === (string) $product->id ? 'selected' : '' }}
                                 >
                                     {{ $product->name }} (Stok saat ini: {{ $product->stock }} {{ $product->unit }})
                                 </option>
