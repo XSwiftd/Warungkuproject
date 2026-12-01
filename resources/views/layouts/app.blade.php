@@ -128,6 +128,19 @@
                         <span>Barang Masuk</span>
                     </a>
                 </li>
+                <li class="nav-item">
+                    @php $hasLowStock = Route::has('low-stock.index'); @endphp
+                    <a class="nav-link {{ request()->routeIs('low-stock.*') ? 'active' : ($hasLowStock ? '' : 'disabled-link') }}"
+                       href="{{ $hasLowStock ? route('low-stock.index') : '#' }}">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <span>Stok Menipis</span>
+                        @if (($lowStockBadgeCount ?? 0) > 0)
+                            <span class="badge rounded-pill {{ request()->routeIs('low-stock.*') ? 'bg-white text-danger' : 'bg-danger' }} ms-auto">
+                                {{ $lowStockBadgeCount }}
+                            </span>
+                        @endif
+                    </a>
+                </li>
 
                 <li class="nav-item mt-2">
                     <small class="text-uppercase text-muted fw-bold px-2" style="font-size: 0.7rem;">Operasional</small>

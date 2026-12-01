@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\LowStockController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockInController;
 use Illuminate\Support\Facades\Route;
@@ -43,4 +44,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/{stockIn}/edit', [StockInController::class, 'edit'])->name('edit');
         Route::put('/{stockIn}', [StockInController::class, 'update'])->name('update');
     });
+
+    // STR-006: Peringatan Stok Menipis
+    Route::get('/low-stock', [LowStockController::class, 'index'])->name('low-stock.index');
 });
