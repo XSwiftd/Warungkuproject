@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Debt;
 use App\Models\Product;
 use App\Models\StockMutation;
 use App\Models\Transaction;
@@ -79,7 +80,8 @@ class TransactionController extends Controller
     }
 
     /**
-     * Menyimpan transaksi penjualan baru, mengurangi stok produk, dan mencatat mutasi keluar.
+     * Menyimpan transaksi penjualan baru, mengurangi stok produk, mencatat mutasi keluar,
+     * serta otomatis membuat catatan piutang apabila metode pembayaran adalah kasbon/utang.
      */
     public function store(Request $request): RedirectResponse
     {
@@ -170,7 +172,6 @@ class TransactionController extends Controller
                 }
                 $changeAmount = $paidAmount - $totalAmount;
             } else {
-                // Transaksi utang/kasbon dicatat penuh sebagai piutang pada modul STR-005
                 $paidAmount = 0;
                 $changeAmount = 0;
             }
@@ -225,6 +226,23 @@ class TransactionController extends Controller
                 ]);
             }
 
+            // 5. Jika metode pembayaran adalah Utang / Kasbon, otomatis buat catatan piutang (STR-005)
+            if ($paymentMethod === Transaction::METHOD_DEBT) {
+                Debt::create([
+                    'tenant_id'      => $tenantId,
+                    'transaction_id' => $transaction->id,
+                    'user_id'        => auth()->id(),
+                    'customer_name'  => $transaction->customer_name,
+                    'customer_phone' => $transaction->customer_phone,
+                    'total_debt'     => $totalAmount,
+                    'paid_amount'    => 0,
+                    'remaining_debt' => $totalAmount,
+                    'status'         => Debt::STATUS_UNPAID,
+                    'due_date'       => null,
+                    'notes'          => $validated['notes'] ?? ('Kasbon dari nota ' . $transaction->invoice_number),
+                ]);
+            }
+
             return $transaction;
         });
 
@@ -239,7 +257,7 @@ class TransactionController extends Controller
     {
         $this->authorizeTenant($transaction);
 
-        $transaction->load(['items.product', 'user', 'tenant']);
+        $transaction->load(['items.product', 'user', 'tenant', 'debt']);
 
         return view('transactions.show', compact('transaction'));
     }

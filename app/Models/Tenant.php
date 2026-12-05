@@ -63,4 +63,12 @@ class Tenant extends Model
     {
         return $this->hasMany(Transaction::class);
     }
+
+    /**
+     * Satu toko dapat memiliki banyak catatan piutang/utang pelanggan.
+     */
+    public function debts(): HasMany
+    {
+        return $this->hasMany(Debt::class);
+    }
 }

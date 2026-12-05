@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DebtController;
 use App\Http\Controllers\LowStockController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockInController;
@@ -51,4 +52,13 @@ Route::middleware('auth')->group(function () {
 
     // STR-004: Transaksi Penjualan (Kasir)
     Route::resource('transactions', TransactionController::class)->only(['index', 'create', 'store', 'show']);
+
+    // STR-005: Manajemen Utang / Kasbon Pelanggan
+    Route::prefix('debts')->name('debts.')->group(function () {
+        Route::get('/', [DebtController::class, 'index'])->name('index');
+        Route::get('/create', [DebtController::class, 'create'])->name('create');
+        Route::post('/', [DebtController::class, 'store'])->name('store');
+        Route::get('/{debt}', [DebtController::class, 'show'])->name('show');
+        Route::post('/{debt}/payments', [DebtController::class, 'storePayment'])->name('payments.store');
+    });
 });
