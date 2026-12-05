@@ -78,7 +78,7 @@
                                 class="form-control @error('quantity') is-invalid @enderror"
                                 id="quantity"
                                 name="quantity"
-                                value="{{ old('quantity', 1) }}"
+                                value="{{ old('quantity', max(1, (int) request('quantity', 1))) }}"
                                 min="1"
                                 step="1"
                                 required

@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\LowStockController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RestockController;
 use App\Http\Controllers\StockInController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
@@ -61,4 +62,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/{debt}', [DebtController::class, 'show'])->name('show');
         Route::post('/{debt}/payments', [DebtController::class, 'storePayment'])->name('payments.store');
     });
+
+    // STR-008: Rekomendasi Restock
+    Route::get('/restock', [RestockController::class, 'index'])->name('restock.index');
 });
