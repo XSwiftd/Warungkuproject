@@ -74,6 +74,14 @@ class Product extends Model
     }
 
     /**
+     * Satu produk dapat muncul dalam banyak rincian transaksi penjualan.
+     */
+    public function transactionItems(): HasMany
+    {
+        return $this->hasMany(TransactionItem::class);
+    }
+
+    /**
      * Scope untuk menyaring produk milik toko yang sedang aktif (multi-tenant).
      */
     public function scopeForTenant(Builder $query, int $tenantId): Builder

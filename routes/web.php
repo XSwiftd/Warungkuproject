@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\LowStockController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockInController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 // Arahkan halaman utama ke halaman login
@@ -19,13 +20,10 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
-
-    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
-    Route::post('/forgot-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
 
-// Rute khusus pengguna yang sudah login dan terverifikasi tokonya
-Route::middleware(['auth', 'tenant'])->group(function () {
+// Rute khusus pengguna yang sudah login
+Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', function () {
@@ -50,4 +48,7 @@ Route::middleware(['auth', 'tenant'])->group(function () {
 
     // STR-006: Peringatan Stok Menipis
     Route::get('/low-stock', [LowStockController::class, 'index'])->name('low-stock.index');
+
+    // STR-004: Transaksi Penjualan (Kasir)
+    Route::resource('transactions', TransactionController::class)->only(['index', 'create', 'store', 'show']);
 });

@@ -55,4 +55,12 @@ class Tenant extends Model
     {
         return $this->hasMany(StockMutation::class);
     }
+
+    /**
+     * Satu toko dapat memiliki banyak transaksi penjualan.
+     */
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }
