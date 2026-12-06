@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\LowStockController;
 use App\Http\Controllers\ProductController;
@@ -31,9 +32,9 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'tenant'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    // STR-001 & STR-007: Dashboard Utama dan Laporan Penjualan & Keuntungan
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/reports', [DashboardController::class, 'reports'])->name('reports.index');
 
     // STR-002: Manajemen Kategori dan Produk
     Route::resource('categories', CategoryController::class)->except(['show']);
