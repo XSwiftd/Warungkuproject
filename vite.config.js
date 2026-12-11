@@ -6,11 +6,24 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.js',
+                'resources/css/landing.css',
+                'resources/js/landing.js',
+            ],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
+                }),
+                bunny('Petrona', {
+                    weights: [400, 500, 600, 700],
+                    preload: [{ weight: 600 }],
+                }),
+                bunny('Atkinson Hyperlegible', {
+                    weights: [400, 700],
+                    preload: [{ weight: 400 }],
                 }),
             ],
         }),

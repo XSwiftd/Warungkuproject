@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-daun: #e4ebe3;
+    --color-kertas: #f7f8f4;
+    --color-tinta: #14241c;
+    --color-pandan: #0b5340;
+    --color-cap: #9e2a1f;
+    --color-kunyit: #e3b505;
+
+    --font-display: 'Petrona', 'Iowan Old Style', Georgia, serif;
+    --font-body: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-daun);
+        color: var(--color-tinta);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background-color: var(--color-pandan);
+        color: var(--color-kertas);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-pandan);
+        outline-offset: 3px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .wrap {
+        margin-inline: auto;
+        width: 100%;
+        max-width: 1160px;
+        padding-inline: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+        .wrap {
+            padding-inline: 2rem;
+        }
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 3px;
+        padding: 0.85rem 1.35rem;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1;
+        text-decoration: none;
+        background-color: var(--color-pandan);
+        color: var(--color-kertas);
+        border: 1px solid var(--color-pandan);
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--color-tinta);
+        border-color: var(--color-tinta);
+    }
+
+    .text-link {
+        color: var(--color-pandan);
+        font-weight: 700;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+    }
+
+    .text-link:hover {
+        color: var(--color-tinta);
+    }
+
+    .paper {
+        position: relative;
+        background-color: var(--color-kertas);
+        color: var(--color-tinta);
+        border: 1px solid color-mix(in srgb, var(--color-tinta) 12%, transparent);
+        box-shadow: 0 18px 44px -32px color-mix(in srgb, var(--color-tinta) 55%, transparent);
+    }
+
+    .paper-stack {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .paper-stack::before,
+    .paper-stack::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--color-kertas);
+        border: 1px solid color-mix(in srgb, var(--color-tinta) 10%, transparent);
+    }
+
+    .paper-stack::before {
+        transform: rotate(-1.8deg) translate(3px, 4px);
+    }
+
+    .paper-stack::after {
+        transform: rotate(1.2deg) translate(-3px, 2px);
+        opacity: 0.65;
+    }
+
+    .dashed-rule {
+        border-top: 1px dashed color-mix(in srgb, var(--color-tinta) 28%, transparent);
+    }
+
+    .stamp {
+        display: inline-block;
+        border: 2px solid currentColor;
+        padding: 0.3rem 0.55rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        line-height: 1;
+        transform: rotate(-8deg);
+        mix-blend-mode: multiply;
+    }
+
+    .faq summary {
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq summary .faq-plus {
+        transition: transform 180ms ease;
+    }
+
+    .faq details[open] summary .faq-plus {
+        transform: rotate(45deg);
+    }
+
+    .faq details[open] summary .faq-question {
+        color: var(--color-pandan);
+    }
+}
+
+@layer utilities {
+    .tnum {
+        font-variant-numeric: tabular-nums;
+    }
+}

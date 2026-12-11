@@ -11,10 +11,14 @@ use App\Http\Controllers\StockInController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
-// Arahkan halaman utama ke halaman login
+// Halaman perkenalan. Pengguna yang sudah masuk langsung ke dasbor.
 Route::get('/', function () {
-    return redirect()->route('login');
-});
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
+
+    return view('landing.index');
+})->name('home');
 
 // Rute khusus pengguna yang belum login (tamu)
 Route::middleware('guest')->group(function () {
