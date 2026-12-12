@@ -91,7 +91,7 @@
             <div class="row g-4 g-lg-5 align-items-center py-lg-4">
                 <div class="col-lg-6">
                     <h1 class="hero-title fw-bold text-dark">
-                        Jualan dicatat, <span class="text-gradient">stok dan kasbon</span> ikut beres.
+                        Jualan dicatat, <span class="text-primary">stok dan kasbon</span> ikut beres.
                     </h1>
                     <p class="fs-5 text-body-secondary mt-4 mb-0" style="max-width: 34rem;">
                         Pilih barang di kasir, tentukan tunai atau kasbon. Stok berkurang, sisa bon tersimpan,
@@ -115,14 +115,6 @@
                 <div class="col-lg-6">
                     <div class="hero-visual">
                         <x-landing.ringkasan />
-                        <div class="float-chip chip-a d-none d-md-flex">
-                            <span class="chip-icon bg-warning-subtle text-warning-emphasis"><i class="bi bi-exclamation-triangle"></i></span>
-                            <span><strong>Telur menipis</strong><small>Sisa 6 kg, saatnya kulakan</small></span>
-                        </div>
-                        <div class="float-chip chip-b d-none d-md-flex">
-                            <span class="chip-icon bg-success-subtle text-success"><i class="bi bi-check2-circle"></i></span>
-                            <span><strong>Bu Siti cicil Rp 100.000</strong><small>Sisa bon Rp 140.000</small></span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -322,7 +314,7 @@
                         <div class="ba-card h-100">
                             <div class="ba-label"><i class="bi {{ $ikon }} me-2" aria-hidden="true"></i>{{ $label }}</div>
                             <div class="ba-before"><span>Dulu</span>{{ $dulu }}</div>
-                            <div class="ba-after"><span><i class="bi bi-stars me-1"></i>Sekarang</span>{{ $kini }}</div>
+                            <div class="ba-after"><span>Sekarang</span>{{ $kini }}</div>
                         </div>
                     </div>
                 @endforeach

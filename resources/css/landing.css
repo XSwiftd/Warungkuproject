@@ -33,7 +33,6 @@ header.sticky-top { background: rgba(255,255,255,.85); backdrop-filter: saturate
 /* Type */
 .hero-title { font-size: clamp(2.3rem, 4.8vw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; }
 .section-title { font-size: clamp(1.65rem, 2.8vw, 2.25rem); line-height: 1.18; letter-spacing: -.02em; }
-.text-gradient { background: linear-gradient(90deg, #0d6efd, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .btn-primary { background: linear-gradient(180deg, #2a7fff, #0d6efd); border-color: #0b5ed7; box-shadow: 0 6px 16px rgba(13,110,253,.28); transition: transform .15s, box-shadow .15s; }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(13,110,253,.34); }
@@ -55,15 +54,6 @@ header.sticky-top { background: rgba(255,255,255,.85); backdrop-filter: saturate
 .trust-strip { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; font-size: .875rem; color: var(--wk-muted); }
 .trust-strip span { display: inline-flex; align-items: center; gap: .4rem; }
 .trust-strip .bi { color: #198754; }
-
-.hero-visual { position: relative; }
-.float-chip { position: absolute; align-items: center; gap: .65rem; padding: .6rem .85rem; background: #fff; border: 1px solid var(--wk-line); border-radius: 1rem; box-shadow: 0 12px 30px rgba(16,24,40,.14); font-size: .8rem; line-height: 1.25; animation: wk-float 6s ease-in-out infinite; }
-.float-chip strong { display: block; color: var(--wk-ink); }
-.float-chip small { color: var(--wk-muted); }
-.chip-icon { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.chip-a { top: -2.75rem; left: -1.25rem; }
-.chip-b { bottom: -1.25rem; right: -.75rem; animation-delay: -3s; }
-@keyframes wk-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
 /* Masalah: kertas catatan */
 .paper { position: relative; background: #fffdf5; border: 1px solid #efe6c8; border-radius: 1rem; padding: 1.5rem 1.5rem 1.5rem 3.5rem; box-shadow: var(--wk-shadow-sm); transform: rotate(-.6deg); background-image: repeating-linear-gradient(transparent 0 31px, #e8ecf5 31px 32px); }
