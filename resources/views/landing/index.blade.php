@@ -130,8 +130,7 @@
 
         <div class="hero-wave" aria-hidden="true">
             <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
-                <path class="wave-back" d="M0,70 C180,110 360,116 540,96 C720,76 900,40 1080,46 C1260,52 1350,74 1440,90 L1440,120 L0,120 Z" />
-                <path class="wave-front" d="M0,92 C180,120 360,120 540,108 C720,96 900,78 1080,82 C1260,86 1350,102 1440,110 L1440,120 L0,120 Z" />
+                <path class="wave-front" d="M0,52 C170,86 340,104 540,100 C760,96 940,54 1130,42 C1260,34 1360,42 1440,56 L1440,120 L0,120 Z" />
             </svg>
         </div>
     </div>
