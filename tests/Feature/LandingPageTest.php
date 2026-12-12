@@ -16,7 +16,9 @@ class LandingPageTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Bon, stok, dan laba harian ada di satu meja kasir.')
+            ->assertSee('Jualan dicatat,')
+            ->assertSee('Dashboard Ringkasan Toko')
+            ->assertSee('Buku Piutang Pelanggan')
             ->assertSee('Daftarkan toko saya')
             ->assertSee(route('register'));
     }

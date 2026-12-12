@@ -17,14 +17,6 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
-                bunny('Petrona', {
-                    weights: [400, 500, 600, 700],
-                    preload: [{ weight: 600 }],
-                }),
-                bunny('Atkinson Hyperlegible', {
-                    weights: [400, 700],
-                    preload: [{ weight: 400 }],
-                }),
             ],
         }),
         tailwindcss(),
