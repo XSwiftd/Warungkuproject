@@ -7,6 +7,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "cro": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "1a0bee77286904e873563a1e2a15a2a98a4f7a73c317aa2dae779bbe257fbe86",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "frontend-design": {
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
