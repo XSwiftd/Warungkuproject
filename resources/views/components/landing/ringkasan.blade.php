@@ -1,30 +1,30 @@
 @php
     $metrics = [
         [
-            'label' => 'Penjualan Hari Ini',
+            'label' => 'Penjualan hari ini',
             'value' => 'Rp 486.000',
-            'note' => 'Omzet tercatat hari ini',
+            'note' => 'Uang masuk hari ini',
             'icon' => 'bi-cash-stack',
             'tone' => 'bg-primary-subtle text-primary',
         ],
         [
-            'label' => 'Jumlah Transaksi',
-            'value' => '37 Transaksi',
-            'note' => 'Transaksi selesai hari ini',
+            'label' => 'Transaksi',
+            'value' => '37 transaksi',
+            'note' => 'Sudah selesai hari ini',
             'icon' => 'bi-receipt',
             'tone' => 'bg-success-subtle text-success',
         ],
         [
-            'label' => 'Stok Menipis',
-            'value' => '3 Produk',
-            'note' => 'Menyentuh batas minimum',
+            'label' => 'Stok menipis',
+            'value' => '3 barang',
+            'note' => 'Sudah di batas minimum',
             'icon' => 'bi-exclamation-triangle',
             'tone' => 'bg-warning-subtle text-warning-emphasis',
         ],
         [
-            'label' => 'Utang Belum Lunas',
+            'label' => 'Bon belum lunas',
             'value' => 'Rp 312.000',
-            'note' => 'Sisa kasbon pelanggan',
+            'note' => 'Sisa bon pelanggan',
             'icon' => 'bi-wallet2',
             'tone' => 'bg-danger-subtle text-danger',
         ],
@@ -40,7 +40,7 @@
 <div class="card border-0 shadow-sm rounded-4">
     <div class="card-header bg-white border-bottom py-3 px-3 px-sm-4 d-flex align-items-center justify-content-between gap-2">
         <div>
-            <div class="fw-bold text-dark">Dashboard Ringkasan Toko</div>
+            <div class="fw-bold text-dark">Ringkasan Toko</div>
             <small class="text-muted">Sabtu, 12 Desember 2026</small>
         </div>
         <span class="badge bg-light text-body-secondary border">Contoh tampilan</span>
@@ -69,9 +69,9 @@
         <div class="card border-0 shadow-sm rounded-4 mt-2">
             <div class="card-header bg-white border-bottom py-2 px-3 d-flex align-items-center justify-content-between gap-2">
                 <span class="small fw-bold text-dark">
-                    <i class="bi bi-clock-history text-primary me-1" aria-hidden="true"></i> Transaksi Terbaru
+                    <i class="bi bi-clock-history text-primary me-1" aria-hidden="true"></i> Transaksi terakhir
                 </span>
-                <span class="small fw-semibold text-primary">Lihat Semua</span>
+                <span class="small fw-semibold text-primary">Lihat semua</span>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover table-preview align-middle mb-0">
@@ -105,7 +105,7 @@
         </div>
 
         <p class="text-muted mb-0 mt-2" style="font-size: 0.72rem;">
-            Angka di atas contoh. Bukan data toko Anda.
+            Angka di atas hanya contoh, bukan data toko kamu.
         </p>
     </div>
 </div>

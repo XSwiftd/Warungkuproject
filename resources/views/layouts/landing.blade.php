@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('title', 'WarungKu: Kasir, Kasbon, dan Stok untuk Warung Kelontong')</title>
-    <meta name="description" content="Catat penjualan tunai dan kasbon di kasir. Stok ikut berkurang, sisa bon kelihatan, dan saran kulakan dihitung dari barang yang benar-benar laku.">
+    <title>@yield('title', 'WarungKu: kasir, kasbon, dan stok untuk warung kelontong')</title>
+    <meta name="description" content="Catat penjualan tunai dan kasbon di kasir. Stok ikut berkurang, sisa bon kelihatan, dan saran kulakan dihitung dari penjualan 7, 14, atau 30 hari terakhir.">
     <meta name="theme-color" content="#f8f9fa">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="WarungKu">
-    <meta property="og:title" content="WarungKu: kasir, kasbon, dan stok warung dalam satu aplikasi">
-    <meta property="og:description" content="Catat penjualan tunai dan kasbon di kasir. Stok ikut berkurang, sisa bon kelihatan, dan saran kulakan dihitung dari barang yang benar-benar laku.">
+    <meta property="og:title" content="WarungKu: kasir, kasbon, dan stok warung">
+    <meta property="og:description" content="Catat penjualan tunai dan kasbon di kasir. Stok ikut berkurang, sisa bon kelihatan, dan saran kulakan dihitung dari penjualan 7, 14, atau 30 hari terakhir.">
 
     @vite(['resources/css/landing.css', 'resources/js/landing.js'])
 </head>

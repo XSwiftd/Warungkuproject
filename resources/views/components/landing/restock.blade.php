@@ -3,9 +3,9 @@
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div>
                 <div class="fw-bold text-dark">
-                    <i class="bi bi-arrow-repeat text-primary me-1" aria-hidden="true"></i> Rekomendasi Restock
+                    <i class="bi bi-arrow-repeat text-primary me-1" aria-hidden="true"></i> Saran Kulakan
                 </div>
-                <small class="text-muted">Dihitung dari penjualan, sisa stok, dan lama tunggu supplier.</small>
+                <small class="text-muted">Dihitung dari penjualan, sisa stok, dan lama barang datang.</small>
             </div>
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Periode penjualan">
@@ -76,7 +76,7 @@
 
         <div class="px-3 px-sm-4 py-3 border-top">
             <p class="text-muted mb-0" style="font-size: 0.75rem;">
-                Contoh hitungan dari data ilustrasi. Jumlah saran dibulatkan ke atas dan ikut berubah saat periode penjualan diganti.
+                Contoh hitungan dari data ilustrasi. Saran jumlah dibulatkan ke atas dan berubah kalau periode penjualan diganti.
             </p>
         </div>
     </div>

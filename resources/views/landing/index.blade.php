@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'WarungKu: Kasir, Kasbon, dan Stok untuk Warung Kelontong')
+@section('title', 'WarungKu: kasir, kasbon, dan stok untuk warung kelontong')
 
 @section('content')
 @php
@@ -9,25 +9,25 @@
     $nav = ['#fitur' => 'Fitur', '#demo' => 'Contoh', '#cara-pakai' => 'Cara pakai', '#perbandingan' => 'Dulu & sekarang', '#tanya' => 'Tanya'];
 
     $problems = [
-        'Sisa bon Bu Rini tinggal berapa?' => 'Sudah dua kali nyicil, catatannya terselip di halaman penuh.',
-        'Telur masih cukup sampai besok?' => 'Hitungan terakhir minggu lalu, sebelum ada yang beli empat kilo.',
-        'Hari ini untungnya berapa?' => 'Masih pakai harga kulakan lama, padahal beras naik Senin lalu.',
-        'Besok belanja apa saja?' => 'Disusun dari ingatan. Yang paling laris justru sering kelewat.',
+        'Bon Bu Rini masih berapa?' => 'Sudah dua kali nyicil, tapi harus buka-buka catatan dulu untuk tahu sisa utangnya.',
+        'Telur masih cukup untuk besok?' => 'Terakhir dihitung minggu lalu, belum termasuk yang dibeli pelanggan dalam jumlah banyak.',
+        'Hari ini sebenarnya dapat untung berapa?' => 'Harga kulakan sudah berubah, tapi perhitungan masih memakai harga yang lama.',
+        'Besok harus belanja apa saja?' => 'Mengandalkan ingatan saja sering bikin ada barang penting yang justru lupa dibeli.',
     ];
 
     $features = [
-        ['bi-cart-check', 'primary', 'Kasir cepat', 'Pilih barang, isi jumlah, tentukan tunai atau kasbon. Jumlah di atas stok langsung ditolak.'],
-        ['bi-journal-text', 'warning', 'Kasbon tertib', 'Tiap bon masuk daftar utang. Cicilan mengurangi sisa, yang lewat jatuh tempo ditandai merah.'],
-        ['bi-box-seam', 'success', 'Stok jalan sendiri', 'Berkurang begitu transaksi disimpan. Menyentuh batas minimum, langsung muncul di daftar stok menipis.'],
-        ['bi-graph-up-arrow', 'info', 'Laba yang jujur', 'Dihitung dari harga beli saat barang laku. Kulakan naik besok tidak mengubah laba kemarin.'],
-        ['bi-arrow-repeat', 'purple', 'Saran kulakan', 'Daftar belanja dari penjualan 7, 14, atau 30 hari, sisa stok, dan lama tunggu supplier.'],
-        ['bi-shield-check', 'secondary', 'Data terpisah', 'Barang, transaksi, kasbon, dan laporan terikat ke akun tokomu. Tidak terlihat toko lain.'],
+        ['bi-cart-check', 'primary', 'Kasir praktis', 'Pilih barang, masukkan jumlah, lalu bayar tunai atau bon. Stok tidak cukup? Transaksi otomatis ditolak.'],
+        ['bi-journal-text', 'warning', 'Bon lebih teratur', 'Setiap bon dan cicilan tercatat otomatis. Sisa utang dan bon yang jatuh tempo mudah dipantau.'],
+        ['bi-box-seam', 'success', 'Stok terpantau', 'Setiap penjualan mengurangi stok otomatis. Barang yang hampir habis langsung masuk daftar stok menipis.'],
+        ['bi-graph-up-arrow', 'info', 'Hitung keuntungan', 'Laba dihitung berdasarkan harga beli saat barang terjual, bukan harga kulakan terbaru.'],
+        ['bi-arrow-repeat', 'purple', 'Rekomendasi kulakan', 'Lihat barang yang perlu dibeli berdasarkan riwayat penjualan, sisa stok, dan waktu tunggu supplier.'],
+        ['bi-shield-check', 'secondary', 'Data toko aman', 'Semua barang, transaksi, bon pelanggan, dan laporan tersimpan di akun toko masing-masing. Data tokomu hanya bisa diakses oleh akun tokomu sendiri.'],
     ];
 
     $tabs = [
-        'kasir' => ['Kasir', 'bi-cart-check', 'Pilih barang, tunai atau kasbon, selesai', 'Stok baru berkurang setelah transaksi disimpan.', ['Jumlah di atas stok ditolak', 'Stok berkurang saat disimpan', 'Tunai dan kasbon satu alur']],
-        'kasbon' => ['Kasbon', 'bi-journal-text', 'Siapa belum bayar, sisanya berapa', 'Catat pembayaran, sisa tagihan ikut berubah.', ['Belum dibayar, dicicil, lunas', 'Tiap cicilan mengurangi sisa', 'Lewat jatuh tempo ditandai merah']],
-        'kulakan' => ['Kulakan', 'bi-arrow-repeat', 'Belanja dari yang paling cepat habis', 'Yang dibeli lebih dulu memang yang hampir habis.', ['Dari penjualan 7, 14, atau 30 hari', 'Ikut stok dan lama tunggu supplier', 'Lengkap dengan perkiraan modal']],
+        'kasir' => ['Kasir', 'bi-cart-check', 'Pilih barang, tentukan cara bayarnya', 'Mau bayar tunai atau bon, semuanya bisa dicatat langsung.', ['Jumlah melebihi stok otomatis ditolak', 'Stok berkurang setelah transaksi disimpan', 'Pembayaran bon masuk ke daftar utang']],
+        'kasbon' => ['Kasbon', 'bi-journal-text', 'Bon siapa yang belum lunas?', 'Semua utang pelanggan tercatat, termasuk pembayaran cicilannya.', ['Status bon: belum dibayar, dicicil, atau lunas', 'Sisa utang otomatis berkurang saat dicicil', 'Bon jatuh tempo ditandai merah']],
+        'kulakan' => ['Kulakan', 'bi-arrow-repeat', 'Tahu barang apa yang perlu dibeli', 'Nggak perlu menebak-nebak, lihat rekomendasi barang yang perlu diisi ulang.', ['Berdasarkan penjualan 7, 14, atau 30 hari', 'Memperhitungkan stok dan waktu tunggu supplier', 'Dilengkapi perkiraan biaya belanja']],
     ];
 
     $items = [['Beras 5 kg', 'Sisa 8 sak', 72000, 2, 'sak'], ['Telur 1 kg', 'Sisa 6 kg', 28000, 2, 'kg'], ['Indomie goreng', 'Sisa 35 bungkus', 3500, 5, 'bungkus']];
@@ -40,27 +40,27 @@
     ];
 
     $steps = [
-        ['bi-person-plus', 'Bikin akun toko', 'Nama, nama warung, username, password, dan satu pertanyaan keamanan untuk jaga-jaga lupa password.'],
-        ['bi-basket', 'Isi barang paling laku', 'Beras, telur, minyak, rokok. Isi harga kulakan, harga jual, stok di rak, dan batas stok tipis.'],
-        ['bi-receipt', 'Jualan seperti biasa', 'Pilih barang, isi jumlah, tunai atau kasbon. Stok berkurang dan bon masuk daftar.'],
+        ['bi-person-plus', 'Buat akun toko', 'Isi data diri dan informasi warung untuk mulai menggunakan WarungKu.'],
+        ['bi-basket', 'Masukkan barang dagangan', 'Catat nama barang, harga beli, harga jual, stok, dan batas stok minimum.'],
+        ['bi-receipt', 'Mulai catat penjualan', 'Pilih barang, masukkan jumlah, lalu pilih tunai atau bon. Stok dan bon otomatis tercatat.'],
     ];
 
     $compare = [
-        ['bi-journal-text', 'Bon pelanggan', 'Nama di halaman penuh, sisa dihitung manual, cicilan kadang terlupa.', 'Total, dibayar, sisa, dan tanggal janji bayar. Status: belum dibayar, dicicil, lunas.'],
-        ['bi-droplet', 'Stok minyak', 'Dihitung ulang saat tutup warung, sering baru ketahuan besoknya.', 'Berkurang tiap transaksi. Menyentuh batas minimum, muncul di daftar stok menipis.'],
-        ['bi-cash-stack', 'Laba hari ini', 'Omzet dikurangi perkiraan modal. Harga kulakan naik, angka meleset.', 'Omzet dikurangi harga beli yang tercatat waktu barang laku.'],
-        ['bi-cart4', 'Belanja kulakan', 'Dari ingatan. Ada yang kelewat, ada yang kebanyakan.', 'Saran jumlah dari penjualan 7, 14, atau 30 hari, lengkap perkiraan modal.'],
+        ['bi-journal-text', 'Bon pelanggan', 'Catatan bon bercampur di buku, cicilan harus dihitung sendiri.', 'Total bon, jumlah pembayaran, sisa utang, dan tanggal jatuh tempo tercatat jelas.'],
+        ['bi-droplet', 'Stok minyak', 'Harus menghitung stok satu per satu, kadang baru sadar setelah barang habis.', 'Stok otomatis berkurang setiap penjualan. Barang yang hampir habis langsung terlihat.'],
+        ['bi-cash-stack', 'Laba hari ini', 'Menghitung omzet dan modal secara manual. Harga kulakan berubah, hitungan ikut meleset.', 'Laba dihitung dari harga beli saat barang terjual.'],
+        ['bi-cart4', 'Belanja kulakan', 'Mengandalkan ingatan, sering ada barang yang terlupa atau dibeli terlalu banyak.', 'Dapat rekomendasi jumlah belanja berdasarkan penjualan dan stok, lengkap dengan perkiraan modal.'],
     ];
 
     $faqs = [
-        ['Harus pasang aplikasi dulu?', 'Tidak. Buka lewat browser di HP atau komputer, lalu masuk pakai username. Tidak ada yang perlu diunduh.'],
-        ['Bon bisa dicicil?', 'Bisa. Kasbon dari kasir langsung masuk daftar utang. Tiap pembayaran mengurangi sisanya, dan statusnya berubah jadi dicicil atau lunas.'],
-        ['Kenapa laba tidak sama dengan omzet?', 'Omzet itu semua uang dari penjualan. Laba kotor sudah dikurangi harga kulakan barang yang terjual, memakai harga saat barang itu laku.'],
-        ['Stok bisa minus?', 'Tidak. Kasir menolak jumlah yang lebih besar dari stok yang tercatat.'],
-        ['Data warung saya bisa dilihat toko lain?', 'Tidak. Barang, transaksi, kasbon, dan laporan terikat ke akun toko Anda.'],
-        ['Lupa password, bagaimana?', 'Pakai pertanyaan keamanan yang Anda isi waktu daftar. Jawabannya Anda tentukan sendiri.'],
-        ['Ada QRIS dan cetak struk?', 'Belum. Untuk sekarang pembayaran di kasir hanya tunai dan kasbon. QRIS, barcode, dan cetak struk belum masuk.'],
-        ['Cocok untuk warung seperti apa?', 'Warung kelontong atau toko sembako yang dipegang satu pemilik. Akun kasir terpisah dan banyak cabang belum ada.'],
+        ['Harus instal aplikasi dulu?', 'Tidak perlu. Buka WarungKu lewat browser di HP atau komputer, lalu login dengan username.'],
+        ['Bon bisa dicicil?', 'Bisa. Setiap pembayaran otomatis mengurangi sisa bon sampai lunas.'],
+        ['Kenapa laba berbeda dengan omzet?', 'Omzet adalah total penjualan, sedangkan laba kotor sudah dikurangi harga beli barang yang terjual.'],
+        ['Stok bisa minus?', 'Tidak bisa. Transaksi dengan jumlah melebihi stok akan otomatis ditolak.'],
+        ['Data warung bisa dilihat toko lain?', 'Tidak. Setiap toko punya data sendiri yang hanya bisa diakses melalui akunnya.'],
+        ['Bagaimana kalau lupa password?', 'Gunakan pertanyaan keamanan yang sudah dibuat saat mendaftar.'],
+        ['Sudah mendukung QRIS dan cetak struk?', 'Belum. Saat ini pembayaran hanya tersedia melalui tunai dan bon.'],
+        ['WarungKu cocok untuk usaha apa?', 'Cocok untuk warung kelontong dan toko sembako yang dikelola satu pemilik. Fitur banyak cabang dan akun kasir terpisah belum tersedia.'],
     ];
 @endphp
 
@@ -91,11 +91,10 @@
             <div class="row g-4 g-lg-5 align-items-center py-lg-4">
                 <div class="col-lg-6">
                     <h1 class="hero-title fw-bold text-dark">
-                        Jualan dicatat, <span class="text-primary">stok dan kasbon</span> ikut beres.
+                        Temani setiap langkah <span class="text-primary">mengelola</span> warungmu.
                     </h1>
                     <p class="fs-5 text-body-secondary mt-4 mb-0" style="max-width: 34rem;">
-                        Pilih barang di kasir, tentukan tunai atau kasbon. Stok berkurang, sisa bon tersimpan,
-                        dan untung harian bisa dicek kapan saja.
+                        Catat penjualan, pantau stok, dan kelola bon pelanggan dengan lebih mudah. Semua dalam satu tempat.
                     </p>
                     <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 mt-4">
                         <a href="{{ route('register') }}" class="btn btn-primary btn-lg px-4 fw-semibold">
@@ -106,7 +105,7 @@
                         </a>
                     </div>
                     <div class="trust-strip">
-                        @foreach (['Tanpa pasang aplikasi', 'Jalan di HP & komputer', 'Data tiap toko terpisah'] as $t)
+                        @foreach (['Buka lewat browser', 'Bisa dari HP atau komputer', 'Data tiap toko terpisah'] as $t)
                             <span><i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ $t }}</span>
                         @endforeach
                     </div>
@@ -132,15 +131,15 @@
         <div class="container py-lg-4">
             <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-5">
-                    <h2 class="section-title fw-bold text-dark">Hitungan warung sering meleset karena semuanya di buku dan ingatan</h2>
+                    <h2 class="section-title fw-bold text-dark">Setiap hari jualan, tapi urusan hitung-hitungan masih bikin repot?</h2>
                     <p class="text-body-secondary mt-3 mb-4" style="max-width: 26rem;">
-                        Yang paling sering dicari malah paling lama ketemu. Empat pertanyaan ini hampir pasti muncul tiap mau tutup warung.
+                        Buku catatan mungkin sudah penuh, tapi beberapa hal tetap saja sering terlupa. Mulai dari bon pelanggan, stok barang, sampai menghitung hasil jualan hari ini.
                     </p>
-                    <a href="#fitur" class="fw-semibold text-decoration-none">Lihat cara WarungKu menjawabnya <i class="bi bi-arrow-down-short"></i></a>
+                    <a href="#fitur" class="fw-semibold text-decoration-none">Lihat fitur-fiturnya <i class="bi bi-arrow-down-short"></i></a>
                 </div>
                 <div class="col-lg-7">
                     <div class="paper">
-                        <div class="paper-title"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Catatan tutup warung</div>
+                        <div class="paper-title"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Yang sering jadi pertanyaan saat warung tutup:</div>
                         <ol class="paper-list">
                             @foreach ($problems as $q => $a)
                                 <li><strong>{{ $q }}</strong><span>{{ $a }}</span></li>
@@ -156,8 +155,8 @@
     <section id="fitur" class="scroll-target bg-white border-top border-bottom">
         <div class="container py-5">
             <div class="text-center mx-auto" style="max-width: 40rem;">
-                <h2 class="section-title fw-bold text-dark">Habis jualan, tidak perlu hitung ulang</h2>
-                <p class="text-body-secondary mt-3">Yang diisi di kasir langsung dipakai untuk stok, kasbon, dan saran kulakan. Tidak ada catatan dobel.</p>
+                <h2 class="section-title fw-bold text-dark">Selesai jualan, rekapnya sudah siap.</h2>
+                <p class="text-body-secondary mt-3">Catat transaksi sekali, stok otomatis berkurang, bon pelanggan ikut tercatat, dan kebutuhan kulakan lebih mudah dipantau.</p>
             </div>
             <div class="row g-3 g-lg-4 mt-3">
                 @foreach ($features as [$ikon, $tone, $judul, $isi])
@@ -177,7 +176,7 @@
     <section id="demo" class="scroll-target py-5">
         <div class="container py-lg-4">
             <div class="text-center mx-auto mb-4" style="max-width: 40rem;">
-                <h2 class="section-title fw-bold text-dark">Klik tabnya, lihat langsung</h2>
+                <h2 class="section-title fw-bold text-dark">Lihat bagaimana WarungKu membantu mengurus warung</h2>
             </div>
 
             <div x-data="produk">
@@ -273,7 +272,7 @@
                                         @endif
                                     </div>
                                 </div>
-                                <p class="text-body-secondary small mt-2 mb-0 text-center">Angka dan nama contoh, bukan data sungguhan.</p>
+                                <p class="text-body-secondary small mt-2 mb-0 text-center">Angka dan nama di atas contoh, bukan data asli.</p>
                             </div>
                         </div>
                     </div>
@@ -286,8 +285,8 @@
     <section id="cara-pakai" class="scroll-target bg-white border-top border-bottom">
         <div class="container py-5">
             <div class="text-center mx-auto" style="max-width: 40rem;">
-                <h2 class="section-title fw-bold text-dark">Tiga hal ini dulu, sisanya nyusul</h2>
-                <p class="text-body-secondary mt-3">Tidak perlu mengisi semua barang di hari pertama. Mulai dari yang paling sering dicari pembeli.</p>
+                <h2 class="section-title fw-bold text-dark">Mulai dari tiga langkah sederhana</h2>
+                <p class="text-body-secondary mt-3">Nggak perlu langsung memasukkan semua barang. Mulai saja dari barang yang paling sering dibeli pelanggan, sisanya bisa ditambahkan nanti.</p>
             </div>
             <div class="timeline mt-4">
                 @foreach ($steps as $i => [$ikon, $judul, $isi])
@@ -305,8 +304,8 @@
     <section id="perbandingan" class="scroll-target py-5">
         <div class="container py-lg-4">
             <div class="text-center mx-auto" style="max-width: 40rem;">
-                <h2 class="section-title fw-bold text-dark">Isi catatannya sama, cara ceknya beda</h2>
-                <p class="text-body-secondary mt-3">Sekarang bisa dicek sambil berdiri di depan rak.</p>
+                <h2 class="section-title fw-bold text-dark">Catatan warung lebih mudah dicek, kapan saja</h2>
+                <p class="text-body-secondary mt-3">Nggak perlu lagi buka buku atau menghitung ulang. Semua catatan bisa dilihat langsung dari HP.</p>
             </div>
             <div class="row g-3 g-lg-4 mt-3">
                 @foreach ($compare as [$ikon, $label, $dulu, $kini])
@@ -328,8 +327,8 @@
             <div class="row g-4 g-lg-5">
                 <div class="col-lg-4">
                     <div class="faq-heading">
-                        <h2 class="section-title fw-bold text-dark">Sebelum pindah dari buku</h2>
-                        <p class="text-body-secondary mt-3 mb-0">Delapan pertanyaan soal pemakaian sehari-hari.</p>
+                        <h2 class="section-title fw-bold text-dark">Masih ada yang ingin ditanyakan?</h2>
+                        <p class="text-body-secondary mt-3 mb-0">Beberapa hal yang mungkin ingin kamu tahu sebelum mulai menggunakan WarungKu.</p>
                     </div>
                 </div>
                 <div class="col-lg-8">
@@ -355,9 +354,9 @@
             <div class="cta-card">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
-                        <h2 class="section-title fw-bold">Daftar sekarang, mulai jualan seperti biasa</h2>
+                        <h2 class="section-title fw-bold">Yuk, mulai kelola warung lebih mudah</h2>
                         <p class="mt-3 mb-0 opacity-75" style="max-width: 34rem;">
-                            Isi barang yang paling sering laku: harga kulakan, harga jual, dan stok di rak. Kasir bisa langsung dipakai.
+                            Masukkan barang dagangan, isi harga dan stoknya. Setelah itu, WarungKu siap membantu mencatat penjualanmu.
                         </p>
                     </div>
                     <div class="col-lg-5">
@@ -377,7 +376,7 @@
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-2">
                 <span class="brand-mark brand-sm"><i class="bi bi-shop" aria-hidden="true"></i></span>
-                <span class="text-body-secondary small">WarungKu. Kasir, kasbon, dan stok untuk satu warung.</span>
+                <span class="text-body-secondary small">WarungKu membantu mencatat jualan, bon, dan stok warung.</span>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-4 small">
                 @foreach ($nav as $href => $label)
