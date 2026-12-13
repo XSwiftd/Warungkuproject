@@ -11,7 +11,10 @@
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white">
   <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white">
   <img alt="Bootstrap 5.3" src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white">
-  <img alt="Lisensi MIT" src="https://img.shields.io/badge/lisensi-MIT-green">
+</p>
+
+<p align="center">
+  <img src="docs/preview.png" alt="Tampilan halaman depan WarungKu" width="100%">
 </p>
 
 ---
@@ -19,609 +22,111 @@
 ## Daftar isi
 
 - [Apa itu WarungKu](#apa-itu-warungku)
-- [Siapa yang cocok memakainya](#siapa-yang-cocok-memakainya)
+- [Manfaat](#manfaat)
 - [Fitur](#fitur)
 - [Alur pemakaian](#alur-pemakaian)
-- [Teknologi](#teknologi)
-- [Kebutuhan sistem](#kebutuhan-sistem)
-- [Instalasi](#instalasi)
-- [Membuat akun pertama](#membuat-akun-pertama)
-- [Perintah sehari-hari](#perintah-sehari-hari)
-- [Backup dan restore](#backup-dan-restore)
-- [Menjalankan di server](#menjalankan-di-server)
-- [Struktur proyek](#struktur-proyek)
-- [Model data](#model-data)
-- [Cara WarungKu menghitung](#cara-warungku-menghitung)
-- [Keamanan dan isolasi data](#keamanan-dan-isolasi-data)
-- [Pengujian](#pengujian)
-- [Batasan saat ini](#batasan-saat-ini)
-- [Pertanyaan umum](#pertanyaan-umum)
-- [Troubleshooting](#troubleshooting)
-- [Kontribusi](#kontribusi)
-- [Lisensi](#lisensi)
+- [Siapa yang cocok memakainya](#siapa-yang-cocok-memakainya)
 
 ---
 
 ## Apa itu WarungKu
 
-WarungKu adalah aplikasi web untuk pemilik warung kelontong dan toko sembako. Aplikasi ini menggantikan buku tulis dan kalkulator untuk tiga pekerjaan yang paling sering dikerjakan setiap hari:
+WarungKu adalah aplikasi web untuk pemilik warung kelontong dan toko sembako. Tempat mencatat jualan, bon, dan stok, supaya kamu tidak perlu membuka buku tulis dan kalkulator setiap kali ada yang belanja.
+
+Ada tiga pekerjaan harian yang paling sering bikin repot:
 
 1. Mencatat barang yang terjual, baik dibayar tunai maupun bon.
-2. Menghitung sisa stok setelah penjualan dan barang masuk.
-3. Mengetahui siapa yang masih punya bon, berapa sisanya, dan kapan jatuh temponya.
+2. Menghitung sisa stok setelah jualan dan setelah kulakan.
+3. Mengingat siapa yang masih punya bon dan berapa sisanya.
 
-Setiap akun terhubung ke satu toko. Barang, transaksi, bon, dan laporan toko disimpan terpisah dari toko lain. Kamu cukup membuka browser di HP atau komputer, tanpa memasang aplikasi tambahan.
+WarungKu menyimpan ketiganya di satu tempat. Buka lewat browser di HP atau komputer, tanpa memasang aplikasi tambahan. Setiap akun terhubung ke satu toko, dan data toko lain tidak bisa kamu lihat.
 
-WarungKu tidak memakai QRIS, kartu, atau transfer. Pembayaran yang didukung adalah tunai dan bon, sesuai kebiasaan jualan di warung.
+Pembayaran dicatat sebagai tunai atau bon, sesuai kebiasaan jualan di warung.
 
-## Siapa yang cocok memakainya
+## Manfaat
 
-| Cocok untuk | Belum cocok untuk |
+| Kalau masih manual | Dengan WarungKu |
 |---|---|
-| Warung kelontong yang menjual kebutuhan harian | Usaha dengan banyak cabang yang butuh laporan gabungan |
-| Toko sembako yang melayani bon pelanggan | Bisnis yang butuh integrasi QRIS, mesin EDC, atau marketplace |
-| Satu pemilik yang mengelola barang, kasir, dan tagihan sendiri | Tim dengan beberapa kasir dan hak akses berbeda |
-| Pemilik yang ingin tahu laba kotor per hari, minggu, atau bulan | Akuntansi lengkap dengan pajak, neraca, dan arus kas |
+| Bon ditulis di buku, cicilan harus dihitung ulang setiap kali | Sisa bon dan riwayat cicilan tersimpan rapi |
+| Stok dihitung satu per satu, kadang baru sadar barang habis | Stok berkurang otomatis setelah transaksi |
+| Laba ditebak dari omzet dan harga kulakan yang berubah | Laba kotor dihitung dari harga beli saat barang terjual |
+| Belanja kulakan mengandalkan ingatan | Rekomendasi barang dan jumlah belanja dari riwayat penjualan |
+| Catatan toko tercampur dengan urusan lain | Data tiap toko terpisah di akunnya sendiri |
+
+Yang kamu dapat setiap hari:
+
+- Rekap jualan hari ini tanpa menghitung manual.
+- Daftar bon yang belum lunas dan yang sudah lewat jatuh tempo.
+- Peringatan barang yang stoknya habis atau menipis.
+- Gambaran laba kotor per hari, minggu, atau bulan.
+- Saran barang yang perlu dibeli sebelum belanja.
 
 ## Fitur
 
-### Akun dan toko
+### Kasir yang merapikan stok
 
-- Pendaftaran sekali untuk membuat data toko sekaligus akun pemilik.
-- Login memakai username, bukan email.
-- Lupa password bisa diatasi dengan pertanyaan keamanan yang dipilih saat mendaftar.
-- Percobaan login dibatasi 5 kali per menit untuk menahan tebakan password.
+- Satu nota bisa berisi banyak barang.
+- Pembayaran tunai atau bon. Kembalian dihitung otomatis.
+- Jumlah yang melebihi stok ditolak sebelum transaksi tersimpan.
+- Uang tunai yang kurang dari total belanja juga ditolak.
+- Setiap nota punya nomor dan bisa dibuka lagi sebagai rincian.
 
-### Dashboard
+### Bon yang tidak lupa ditagih
 
-- Total penjualan hari ini dan jumlah transaksinya.
-- Jumlah produk yang stoknya menipis.
-- Total bon pelanggan yang belum lunas.
-- Lima transaksi terakhir.
-- Daftar maksimal lima produk yang perlu segera diisi ulang.
+- Bon dari kasir tercatat otomatis. Bon lama bisa dimasukkan manual.
+- Cicilan dan pelunasan tersimpan sebagai riwayat.
+- Status bon jelas: belum dibayar, dicicil, atau lunas.
+- Sisa bon berkurang setiap kali pembayaran masuk.
+- Bon yang lewat jatuh tempo ditandai.
 
-### Kategori dan produk
+### Stok yang berhenti dihitung manual
 
-- Tambah, ubah, hapus, dan cari kategori. Nama kategori unik di dalam satu toko.
-- Catat nama barang, satuan, harga beli, harga jual, stok, batas stok minimum, dan waktu tunggu supplier (`lead_time`).
-- Filter produk berdasarkan kategori dan kata kunci.
-- Halaman detail produk menampilkan ringkasan stok, harga, estimasi laba per satuan, dan status stok.
-- Produk yang masih memiliki stok atau sudah tercatat pada transaksi dan barang masuk tidak bisa dihapus. Kategori yang masih dipakai produk juga tidak bisa dihapus.
+- Catat barang masuk dari supplier, lengkap dengan harga beli, jumlah, dan tanggal.
+- Harga beli produk bisa ikut diperbarui saat kulakan dicatat.
+- Koreksi stok manual dengan alasan yang tersimpan.
+- Riwayat mutasi mencatat stok sebelum dan sesudah perubahan.
+- Barang dengan stok habis atau menipis muncul di daftar sendiri, lengkap dengan penanda di sidebar.
 
-### Barang masuk dan mutasi stok
+### Laporan untuk mengambil keputusan
 
-- Catat kulakan dengan jumlah, harga beli, supplier, tanggal masuk, dan catatan.
-- Pilihan untuk memperbarui harga beli produk saat barang masuk dicatat.
-- Edit catatan barang masuk. Perubahan jumlah ikut menyesuaikan stok.
-- Koreksi atau penyesuaian stok manual dengan alasan yang tercatat.
-- Riwayat mutasi menyimpan stok sebelum dan sesudah perubahan, jenis mutasi (`in`, `out`, `adjustment`, `correction`), serta siapa yang mengubah.
-
-### Kasir
-
-- Satu transaksi bisa berisi banyak barang.
-- Pembayaran tunai dengan hitungan kembalian, atau bon atas nama pelanggan.
-- Transaksi ditolak kalau jumlah yang diminta melebihi stok.
-- Pembayaran tunai ditolak kalau uang yang diberikan kurang dari total belanja.
-- Setiap transaksi mendapat nomor nota dan bisa dibuka kembali sebagai rincian.
-- Stok berkurang dan mutasi keluar tercatat dalam satu proses database.
-
-### Bon pelanggan
-
-- Bon otomatis dibuat saat transaksi kasir memakai metode bon.
-- Bon bisa juga dicatat manual tanpa transaksi kasir.
-- Pembayaran cicilan dan pelunasan tersimpan sebagai riwayat.
-- Status berubah otomatis: `unpaid`, `partial`, atau `paid`.
-- Sisa bon dihitung ulang setiap kali pembayaran masuk.
-- Pembayaran ditolak kalau melebihi sisa bon atau bon sudah lunas.
-- Tanggal jatuh tempo ditampilkan, dan bon yang lewat tenggat ditandai.
-
-### Stok menipis
-
-- Produk masuk daftar saat `stok <= batas minimum`.
-- Pemisahan antara stok habis dan stok menipis.
-- Urutan prioritas: stok habis lebih dulu, lalu kekurangan terbesar.
-- Filter berdasarkan status dan kategori.
-- Jumlah produk bermasalah muncul sebagai badge di sidebar.
-
-### Laporan
-
-- Periode harian, mingguan, bulanan, atau rentang tanggal pilihan sendiri.
-- Omzet total, jumlah transaksi, dan jumlah barang terjual.
-- Pemisahan omzet tunai dan omzet bon.
-- Total modal (HPP) dan laba kotor.
-- Total cicilan bon yang diterima pada periode terpilih.
+- Laporan harian, mingguan, bulanan, atau rentang tanggal pilihan sendiri.
+- Omzet tunai dan omzet bon dipisah.
+- Modal dan laba kotor dihitung dari harga beli saat barang terjual.
+- Cicilan bon yang masuk pada periode itu ikut terlihat.
 - Lima produk terlaris beserta omzet dan labanya.
-- Daftar transaksi pada periode tersebut, 15 per halaman.
 
 ### Rekomendasi kulakan
 
 - Analisis penjualan 7, 14, atau 30 hari terakhir.
-- Rata-rata barang terjual per hari dan perkiraan sisa hari sebelum stok habis.
-- Target stok dihitung dari waktu tunggu supplier ditambah buffer 7 hari, dengan batas minimum dari `min_stock`.
-- Prioritas `critical`, `high`, dan `medium`, lengkap dengan alasan dan estimasi biaya belanja.
-- Filter berdasarkan kategori, prioritas, dan nama barang.
-- Pintasan ke form barang masuk dengan produk dan jumlah rekomendasi yang sudah terisi.
+- Perkiraan kapan stok habis berdasarkan rata-rata jual per hari.
+- Jumlah belanja yang disarankan, lengkap dengan prioritas dan estimasi biaya.
+- Filter berdasarkan kategori, prioritas, atau nama barang.
+- Pintasan ke form barang masuk dengan produk dan jumlah yang sudah terisi.
+
+### Akun dan data toko
+
+- Daftar sekali untuk membuat data toko sekaligus akun pemilik.
+- Login memakai username, bukan email.
+- Lupa password bisa diatasi dengan pertanyaan keamanan.
+- Data kategori, produk, transaksi, dan bon dipisah per toko.
 
 ## Alur pemakaian
 
-Ikuti urutan ini saat pertama kali memakai WarungKu:
+1. **Daftarkan toko.** Isi nama pemilik, nama toko, username, dan password.
+2. **Masukkan barang.** Catat harga beli, harga jual, stok awal, dan batas stok minimum.
+3. **Mulai jualan.** Pilih barang di kasir, lalu tentukan tunai atau bon.
+4. **Urus bon.** Catat cicilan dan lihat siapa yang belum lunas.
+5. **Cek laporan dan rencanakan kulakan.** Lihat laba, barang terlaris, dan saran belanja berikutnya.
 
-1. **Daftar toko.** Buka `/register`, isi nama pemilik, nama toko, username, password, dan pertanyaan keamanan.
-2. **Buat kategori.** Misalnya Sembako, Minuman, Rokok, atau Rumah Tangga.
-3. **Masukkan barang.** Isi harga beli, harga jual, stok awal, batas minimum, dan waktu tunggu supplier.
-4. **Catat barang masuk.** Gunakan menu Barang Masuk setiap kali kulakan supaya stok dan harga beli terbaru tercatat.
-5. **Mulai jualan.** Buka menu Kasir, pilih barang, tentukan tunai atau bon, lalu simpan.
-6. **Pantau bon.** Buka menu Bon Pelanggan untuk mencatat cicilan dan melihat sisa tagihan.
-7. **Cek laporan.** Buka Laporan untuk melihat omzet, modal, laba, dan barang terlaris.
-8. **Rencanakan kulakan.** Buka Rekomendasi Kulakan sebelum belanja supaya tidak ada barang penting yang terlewat.
+## Siapa yang cocok memakainya
 
-## Teknologi
+- Pemilik warung kelontong yang menjual kebutuhan harian.
+- Toko sembako yang melayani bon pelanggan.
+- Satu pemilik yang mengelola barang, kasir, dan tagihan sendiri.
+- Pemilik yang ingin tahu laba kotor tanpa menghitung ulang setiap malam.
 
-| Bagian | Teknologi |
-|---|---|
-| Backend | Laravel 13.17, PHP 8.3+ |
-| Tampilan | Blade, Bootstrap 5.3, Bootstrap Icons, Alpine.js 3 |
-| Build aset | Vite 8, Laravel Vite Plugin |
-| Database | MySQL 8 / MariaDB, atau SQLite untuk pengembangan |
-| Pengujian | PHPUnit 12.5 |
-| Gaya kode | Laravel Pint |
+WarungKu dibuat untuk pekerjaan seperti itu: satu toko, satu pengelola, dan catatan yang bisa dicek kapan saja.
 
-Tailwind CSS 4 ikut terpasang di toolchain Vite, tetapi tampilan aplikasi memakai Bootstrap.
+---
 
-## Kebutuhan sistem
-
-Pastikan perangkatmu memiliki:
-
-- PHP 8.3 atau lebih baru dengan ekstensi `pdo`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, dan `fileinfo`.
-- Composer 2.
-- Node.js 20.19+ atau 22.12+ dan npm.
-- MySQL 8 / MariaDB 10.4+, atau SQLite 3.
-- Browser modern seperti Chrome, Firefox, Safari, atau Edge.
-
-Cek versi yang terpasang:
-
-```bash
-php -v
-composer -V
-node -v
-npm -v
-```
-
-## Instalasi
-
-### 1. Ambil kode proyek
-
-```bash
-git clone https://github.com/XSwiftd/Warungkuproject.git
-cd Warungkuproject
-```
-
-### 2. Pasang dependensi PHP dan JavaScript
-
-```bash
-composer install
-npm install
-```
-
-### 3. Siapkan file environment
-
-```bash
-cp .env.example .env
-php artisan key:generate
-```
-
-Di Windows, ganti `cp` dengan `copy`.
-
-Buka `.env` dan sesuaikan nilai berikut:
-
-```dotenv
-APP_NAME=WarungKu
-APP_URL=http://localhost:8000
-APP_LOCALE=id
-```
-
-`APP_LOCALE=id` membuat nama bulan dan hari pada laporan tampil dalam bahasa Indonesia.
-
-### 4. Siapkan database
-
-#### Opsi A: MySQL atau MariaDB
-
-Buat database baru:
-
-```sql
-CREATE DATABASE warungku CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-Lalu isi bagian database di `.env`:
-
-```dotenv
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=warungku
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-#### Opsi B: SQLite
-
-Cocok untuk mencoba aplikasi tanpa memasang server database:
-
-```bash
-touch database/database.sqlite
-```
-
-Lalu ubah `.env`:
-
-```dotenv
-DB_CONNECTION=sqlite
-# DB_DATABASE=/absolute/path/ke/Warungkuproject/database/database.sqlite
-```
-
-Kalau `DB_DATABASE` dikosongkan, Laravel memakai `database/database.sqlite` secara otomatis.
-
-### 5. Jalankan migrasi
-
-```bash
-php artisan migrate
-```
-
-Perintah ini membuat tabel toko, pengguna, kategori, produk, barang masuk, mutasi stok, transaksi, bon, dan pembayaran bon.
-
-### 6. Build aset tampilan
-
-Untuk produksi atau percobaan biasa:
-
-```bash
-npm run build
-```
-
-Untuk pengembangan dengan perubahan tampilan otomatis:
-
-```bash
-npm run dev
-```
-
-### 7. Jalankan aplikasi
-
-```bash
-php artisan serve
-```
-
-Buka [http://localhost:8000](http://localhost:8000).
-
-### Pintasan
-
-Kalau database di `.env` sudah benar, kamu bisa memakai:
-
-```bash
-composer setup
-php artisan serve
-```
-
-Perintah `composer setup` menjalankan `composer install`, menyalin `.env` bila belum ada, membuat application key, menjalankan migrasi, memasang paket npm, dan menjalankan `npm run build`.
-
-Jangan menjalankan `php artisan db:seed` pada versi ini. Seeder bawaan Laravel belum disesuaikan dengan skema toko, jadi akun tanpa `tenant_id` akan gagal dibuat. Buat akun lewat halaman pendaftaran.
-
-### Menjalankan dengan XAMPP
-
-Kalau memakai XAMPP di macOS atau Windows:
-
-1. Letakkan folder proyek di dalam `htdocs`, misalnya `htdocs/Warungkuproject`.
-2. Jalankan Apache dan MySQL dari XAMPP Control Panel.
-3. Buat database `warungku` lewat phpMyAdmin.
-4. Isi `.env` dengan `DB_USERNAME=root` dan `DB_PASSWORD=` (bawaan XAMPP).
-5. Jalankan `php artisan migrate` dan `npm run build`.
-6. Buka `http://localhost/Warungkuproject/public`.
-
-Alamat harus berakhir di `/public`. Kalau folder proyek dibuka dari root, file `.env` dan kode sumber bisa ikut terekspos. Kalau halaman selain beranda menghasilkan 404, aktifkan `mod_rewrite` dan izinkan `.htaccess` di `public/.htaccess`.
-
-## Membuat akun pertama
-
-1. Buka halaman `/register` pada alamat aplikasi yang kamu pakai, misalnya [http://localhost:8000/register](http://localhost:8000/register).
-2. Isi nama pemilik dan nama toko.
-3. Pilih username minimal 4 karakter. Huruf, angka, tanda hubung, dan garis bawah diperbolehkan.
-4. Isi password minimal 6 karakter, lalu ulangi di kolom konfirmasi.
-5. Pilih satu pertanyaan keamanan dan isi jawabannya. Jawaban disimpan dalam bentuk hash dan dipakai saat lupa password.
-6. Setelah mendaftar, kamu masuk ke dashboard dan bisa mulai menambah kategori serta barang.
-
-## Perintah sehari-hari
-
-| Perintah | Fungsi |
-|---|---|
-| `php artisan serve` | Menjalankan server pengembangan di port 8000 |
-| `npm run dev` | Menjalankan Vite untuk pengembangan tampilan |
-| `npm run build` | Membuat aset produksi |
-| `composer run dev` | Menjalankan server Laravel, queue, dan Vite bersamaan |
-| `php artisan migrate` | Menjalankan migrasi yang belum dijalankan |
-| `php artisan migrate:fresh` | Menghapus semua tabel lalu membuat ulang. Data ikut hilang |
-| `php artisan optimize:clear` | Membersihkan cache konfigurasi, rute, dan view |
-| `php artisan route:list` | Melihat seluruh rute aplikasi |
-| `php artisan test` | Menjalankan seluruh tes |
-| `composer test` | Membersihkan cache konfigurasi lalu menjalankan tes |
-| `./vendor/bin/pint` | Merapikan gaya kode PHP |
-
-## Backup dan restore
-
-Backup rutin menyelamatkan data warung kalau perangkat rusak atau salah hapus.
-
-**MySQL atau MariaDB**
-
-```bash
-mysqldump -u root -p warungku > backup-warungku-$(date +%F).sql
-```
-
-Restore:
-
-```bash
-mysql -u root -p warungku < backup-warungku-2026-12-13.sql
-```
-
-**SQLite**
-
-Salin file `database/database.sqlite` ke tempat aman. Untuk restore, salin kembali file tersebut saat aplikasi tidak sedang dipakai.
-
-Simpan juga salinan `.env`. File itu berisi kredensial database dan application key.
-
-## Menjalankan di server
-
-Untuk pemakaian di luar komputer pengembangan:
-
-1. Arahkan document root web server ke folder `public`, bukan ke folder proyek.
-2. Setel `.env`:
-
-   ```dotenv
-   APP_ENV=production
-   APP_DEBUG=false
-   APP_URL=https://domain-kamu.com
-   ```
-
-3. Pasang dependensi tanpa paket pengembangan, lalu build aset:
-
-   ```bash
-   composer install --no-dev --optimize-autoloader
-   npm ci
-   npm run build
-   ```
-
-4. Jalankan migrasi:
-
-   ```bash
-   php artisan migrate --force
-   ```
-
-5. Cache konfigurasi, rute, dan view:
-
-   ```bash
-   php artisan optimize
-   ```
-
-6. Pastikan folder `storage` dan `bootstrap/cache` bisa ditulis oleh web server.
-7. Aktifkan HTTPS supaya password dan data bon tidak dikirim dalam koneksi terbuka.
-
-Setiap kali kode berubah, jalankan ulang `composer install` bila dependensi berubah, `npm run build`, `php artisan migrate --force`, lalu `php artisan optimize`.
-
-## Struktur proyek
-
-```text
-Warungkuproject/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/          # Auth, dashboard, kategori, produk, stok, kasir, bon, restock
-│   │   └── Middleware/           # EnsureUserHasTenant
-│   ├── Models/                   # Tenant, User, Category, Product, Transaction, Debt, dan lainnya
-│   └── Services/
-│       └── RestockRecommendationService.php
-├── database/
-│   ├── migrations/               # Skema tabel
-│   └── seeders/                  # Seeder bawaan Laravel, belum dipakai untuk data toko
-├── public/
-│   ├── images/warungku-logo.png
-│   └── favicon.png
-├── resources/
-│   ├── css/                      # app.css untuk dashboard, landing.css untuk halaman depan
-│   ├── js/                       # Bootstrap, Alpine, dan komponen landing
-│   └── views/
-│       ├── auth/                 # Login, daftar, lupa password
-│       ├── categories/           # CRUD kategori
-│       ├── components/landing/   # Komponen contoh di landing page
-│       ├── debts/                # Daftar, tambah, detail bon
-│       ├── landing/              # Halaman depan
-│       ├── layouts/              # Layout landing, dashboard, dan tamu
-│       ├── low-stock/            # Daftar stok menipis
-│       ├── products/             # CRUD produk
-│       ├── reports/              # Laporan penjualan dan laba
-│       ├── restock/              # Rekomendasi kulakan
-│       ├── stock-ins/            # Barang masuk, koreksi, dan mutasi
-│       └── transactions/         # Kasir dan rincian nota
-├── routes/web.php                # Seluruh rute web
-├── tests/Feature/                # Tes transaksi, bon, stok, restock, dan landing
-└── vite.config.js
-```
-
-## Model data
-
-| Tabel | Isi |
-|---|---|
-| `tenants` | Data toko: nama, telepon, alamat |
-| `users` | Akun pemilik, terhubung ke `tenant_id`, memakai username dan pertanyaan keamanan |
-| `categories` | Kategori barang, unik per toko |
-| `products` | Barang dagangan, harga beli, harga jual, stok, batas minimum, dan `lead_time` |
-| `stock_in` | Catatan barang masuk dari supplier |
-| `stock_mutations` | Riwayat setiap perubahan stok, termasuk stok sebelum dan sesudah |
-| `transactions` | Nota penjualan: nomor nota, tanggal, metode bayar, total, uang dibayar, kembalian |
-| `transaction_items` | Rincian barang per nota, menyimpan harga jual dan harga beli saat transaksi |
-| `debts` | Bon pelanggan: total, jumlah dibayar, sisa, status, dan jatuh tempo |
-| `debt_payments` | Riwayat cicilan dan pelunasan bon |
-
-Semua tabel operasional menyimpan `tenant_id`, kecuali `transaction_items` dan `debt_payments` yang mengikuti nota atau bon induknya.
-
-## Cara WarungKu menghitung
-
-**Laba kotor**
-
-```text
-laba kotor = total penjualan - (harga beli saat barang terjual × jumlah barang)
-```
-
-Harga beli disimpan pada rincian transaksi, jadi perubahan harga kulakan setelah penjualan tidak mengubah laba transaksi lama.
-
-**Sisa bon**
-
-```text
-sisa bon = total bon - jumlah yang sudah dibayar
-```
-
-Status menjadi `paid` saat sisa bon mencapai nol, `partial` saat sudah ada pembayaran tetapi belum lunas, dan `unpaid` saat belum ada pembayaran.
-
-**Rekomendasi kulakan**
-
-```text
-rata-rata jual per hari = total terjual dalam periode ÷ jumlah hari
-perkiraan habis          = stok sekarang ÷ rata-rata jual per hari
-target stok              = maksimal(dari penjualan, dari stok minimum)
-jumlah kulakan           = target stok - stok sekarang
-```
-
-Target dari penjualan memakai `rata-rata jual × (lead_time + 7 hari)`. Target dari stok minimum memakai `min_stock + rata-rata jual × lead_time`. Produk masuk rekomendasi kalau stok habis, di bawah batas minimum, atau diperkirakan habis dalam waktu dekat.
-
-Laba yang ditampilkan adalah laba kotor. Biaya operasional seperti listrik, sewa, dan gaji belum dihitung.
-
-## Keamanan dan isolasi data
-
-- Password disimpan sebagai hash, bukan teks biasa.
-- Jawaban pertanyaan keamanan diubah ke huruf kecil, dipangkas, lalu di-hash.
-- Form memakai token CSRF bawaan Laravel.
-- Login dibatasi 5 percobaan gagal per 60 detik.
-- Middleware `tenant` memeriksa bahwa pengguna yang login punya toko yang valid. Kalau tidak, sesi diakhiri dan pengguna diarahkan ke halaman login.
-- Setiap query kategori, produk, stok, transaksi, dan bon disaring dengan `tenant_id`.
-- Membuka data milik toko lain lewat URL akan menghasilkan 403, bukan menampilkan data tersebut.
-- Kolom `password`, `security_answer`, dan `remember_token` disembunyikan saat model diubah menjadi array atau JSON.
-
-WarungKu belum menyediakan verifikasi email, autentikasi dua faktor, atau pemisahan hak akses antara pemilik dan kasir.
-
-## Pengujian
-
-Jalankan seluruh tes:
-
-```bash
-php artisan test
-```
-
-Tes memakai SQLite in-memory, jadi tidak mengubah database pengembangan. Cakupan tes saat ini:
-
-- Halaman depan tampil untuk tamu, dan pengguna yang sudah login diarahkan ke dashboard.
-- Transaksi tunai multi-barang mengurangi stok dan mencatat mutasi keluar.
-- Transaksi ditolak saat stok kurang atau uang tunai tidak cukup.
-- Transaksi bon wajib menyertakan nama pelanggan dan membuat catatan bon.
-- Pembayaran cicilan mengubah sisa bon dan statusnya.
-- Pembayaran berlebih atau pembayaran pada bon lunas ditolak.
-- Bon, transaksi, stok menipis, dan rekomendasi restock tidak bocor antar toko.
-- Halaman stok menipis mengurutkan produk dengan benar dan menampilkan badge.
-- Filter status stok dan filter rekomendasi kulakan berjalan sesuai pilihan.
-
-Jumlah tes dapat bertambah seiring perubahan kode. Jalankan perintah di atas untuk melihat hasil terbaru.
-
-## Batasan saat ini
-
-- Pembayaran hanya tunai dan bon. QRIS, kartu, dan transfer belum tersedia.
-- Belum ada cetak struk. Nota ditampilkan di layar.
-- Satu akun terhubung ke satu toko. Belum ada banyak cabang dalam satu akun.
-- Belum ada akun kasir terpisah dengan hak akses terbatas.
-- Belum ada API publik atau aplikasi mobile native.
-- Belum ada notifikasi email, WhatsApp, atau pengingat jatuh tempo otomatis.
-- Laporan menghitung laba kotor, belum memasukkan biaya operasional.
-- Rekomendasi kulakan berbasis riwayat penjualan, belum terhubung ke pesanan supplier.
-
-## Pertanyaan umum
-
-**Apakah perlu memasang aplikasi di HP?**
-Tidak. WarungKu dibuka lewat browser. Kamu bisa menambahkan halaman ke layar utama HP kalau ingin akses lebih cepat.
-
-**Apakah stok bisa minus?**
-Tidak. Transaksi dengan jumlah melebihi stok ditolak sebelum disimpan.
-
-**Kenapa laba berbeda dengan omzet?**
-Omzet adalah total penjualan. Laba kotor adalah omzet dikurangi harga beli barang yang terjual.
-
-**Apakah bon bisa dicicil?**
-Bisa. Setiap pembayaran mengurangi sisa bon sampai statusnya lunas.
-
-**Apakah data toko saya bisa dilihat toko lain?**
-Tidak. Setiap toko punya data sendiri, dan akses ke data toko lain ditolak.
-
-**Bagaimana kalau lupa password?**
-Buka halaman lupa password, masukkan username, lalu jawab pertanyaan keamanan yang dipilih saat mendaftar.
-
-**Apakah bisa dipakai dua orang sekaligus?**
-Satu akun toko bisa dibuka dari beberapa perangkat, tetapi belum ada pemisahan peran atau jejak kasir per orang.
-
-## Troubleshooting
-
-**`Vite manifest not found`**
-
-Aset belum dibangun. Jalankan:
-
-```bash
-npm install
-npm run build
-```
-
-Atau jalankan `npm run dev` di terminal terpisah saat mengembangkan tampilan.
-
-**`SQLSTATE[HY000] [1049] Unknown database 'warungku'`**
-
-Database belum dibuat. Jalankan `CREATE DATABASE warungku ...` di MySQL, atau ganti `.env` ke SQLite dan buat file `database/database.sqlite`.
-
-**`could not find driver`**
-
-Ekstensi PDO untuk database belum aktif. Aktifkan `pdo_mysql` atau `pdo_sqlite` di `php.ini`, lalu restart terminal atau server.
-
-**`419 Page Expired`**
-
-Sesi tidak valid. Pastikan tabel `sessions` sudah dibuat dengan `php artisan migrate`, hapus cookie situs, lalu muat ulang halaman.
-
-**Login terkunci**
-
-Setelah 5 percobaan gagal, form dikunci selama 60 detik. Tunggu sampai hitungan selesai, lalu coba lagi.
-
-**Muncul pesan `Sesi toko tidak valid atau data toko tidak ditemukan`**
-
-Akun tidak memiliki `tenant_id` yang valid. Daftarkan akun baru lewat `/register`, atau periksa relasi pengguna ke tabel `tenants`.
-
-**Logo atau aset tidak muncul**
-
-Jalankan `php artisan optimize:clear`, pastikan `APP_URL` sesuai alamat yang dibuka, dan pastikan `public/images/warungku-logo.png` ada.
-
-**Nama bulan di laporan berbahasa Inggris**
-
-Setel `APP_LOCALE=id` di `.env`, lalu jalankan `php artisan config:clear`.
-
-**Tanggal laporan tidak sesuai zona waktu Indonesia**
-
-Bawaan proyek memakai UTC. Ubah `config/app.php`:
-
-```php
-'timezone' => 'Asia/Jakarta',
-```
-
-Lalu jalankan `php artisan config:clear`.
-
-**`npm run build` gagal karena versi Node**
-
-Perbarui Node.js ke 20.19+ atau 22.12+, lalu jalankan ulang `npm install` dan `npm run build`.
-
-## Kontribusi
-
-1. Fork repositori ini.
-2. Buat branch baru dari branch utama.
-3. Tulis perubahan dengan mengikuti gaya kode yang sudah ada. Teks antarmuka memakai bahasa Indonesia dan sapaan "kamu".
-4. Pastikan query baru tetap menyaring data dengan `tenant_id`.
-5. Jalankan `php artisan test` dan `./vendor/bin/pint`.
-6. Kirim pull request dengan penjelasan singkat tentang perubahan dan cara mengujinya.
-
-Kalau menemukan bug, sertakan langkah reproduksi, hasil yang diharapkan, dan hasil yang terjadi.
-
-## Lisensi
-
-Proyek ini memakai lisensi MIT seperti tercantum pada `composer.json`.
+Kalau repo ini berguna, beri bintang supaya lebih banyak pemilik warung menemukannya.
