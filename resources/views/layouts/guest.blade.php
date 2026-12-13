@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'WarungKu') — Manajemen Persediaan Warung</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-light d-flex align-items-center min-vh-100 py-4">
@@ -12,10 +13,9 @@
         <div class="row justify-content-center">
             <div class="col-12 col-sm-10 col-md-7 col-lg-5">
                 <div class="text-center mb-4">
-                    <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-3 p-3 mb-2 shadow-sm">
-                        <i class="bi bi-shop fs-3"></i>
+                    <div class="d-inline-block bg-white rounded-4 px-4 py-3 mb-2 shadow-sm">
+                        <img src="{{ asset('images/warungku-logo.png') }}" alt="WarungKu" class="guest-logo">
                     </div>
-                    <h1 class="h4 fw-bold text-dark mb-1">WarungKu</h1>
                     <p class="text-muted small mb-0">Sistem Manajemen Persediaan &amp; Kasir Warung</p>
                 </div>
 

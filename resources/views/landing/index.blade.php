@@ -67,9 +67,8 @@
 <header class="sticky-top">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between gap-3 py-2 py-sm-3">
-            <a href="{{ route('home') }}" class="d-flex align-items-center gap-2 text-decoration-none" aria-label="WarungKu, kembali ke atas">
-                <span class="brand-mark"><i class="bi bi-shop" aria-hidden="true"></i></span>
-                <span class="fw-bold text-dark fs-5">WarungKu</span>
+            <a href="{{ route('home') }}" class="d-flex align-items-center text-decoration-none" aria-label="WarungKu, kembali ke atas">
+                <img src="{{ asset('images/warungku-logo.png') }}" alt="WarungKu" class="brand-logo">
             </a>
             <nav class="d-none d-lg-flex align-items-center gap-4" aria-label="Bagian halaman">
                 @foreach ($nav as $href => $label)
@@ -374,9 +373,9 @@
 <footer class="bg-white border-top">
     <div class="container py-4">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-2">
-                <span class="brand-mark brand-sm"><i class="bi bi-shop" aria-hidden="true"></i></span>
-                <span class="text-body-secondary small">WarungKu membantu mencatat jualan, bon, dan stok warung.</span>
+            <div class="d-flex align-items-center gap-3">
+                <img src="{{ asset('images/warungku-logo.png') }}" alt="WarungKu" class="brand-logo brand-logo-sm">
+                <span class="text-body-secondary small">Teman praktis untuk mengelola warung sehari-hari.</span>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-4 small">
                 @foreach ($nav as $href => $label)

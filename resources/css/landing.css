@@ -16,15 +16,19 @@ body { background: var(--wk-page); color: var(--wk-ink); -webkit-font-smoothing:
 [x-cloak] { display: none !important; }
 ::selection { background: #cfe2ff; color: #052c65; }
 .tnum { font-variant-numeric: tabular-nums; }
-.scroll-target { scroll-margin-top: 5rem; }
+.scroll-target { scroll-margin-top: 6rem; }
 
 .skip-link { position: absolute; left: -9999px; top: 0; z-index: 1080; padding: .75rem 1rem; background: var(--wk-primary); color: #fff; font-weight: 600; text-decoration: none; border-radius: 0 0 .5rem 0; }
 .skip-link:focus { left: 0; }
 
 /* Header */
 header.sticky-top { background: rgba(255,255,255,.85); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--wk-line); }
-.brand-mark { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; color: #fff; font-size: 1.15rem; background: linear-gradient(135deg, #3b8bff, #0d6efd 60%, #4f46e5); box-shadow: 0 4px 12px rgba(13,110,253,.3); }
-.brand-sm { width: 28px; height: 28px; font-size: .9rem; border-radius: 9px; }
+.brand-logo { height: 54px; width: auto; display: block; }
+.brand-logo-sm { height: 52px; }
+@media (max-width: 575.98px) {
+    .brand-logo { height: 46px; }
+    .brand-logo-sm { height: 44px; }
+}
 .nav-link-landing { position: relative; color: #3d4863; font-weight: 500; text-decoration: none; padding: .25rem 0; transition: color .15s; }
 .nav-link-landing::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--wk-primary); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
 .nav-link-landing:hover { color: var(--wk-primary); }

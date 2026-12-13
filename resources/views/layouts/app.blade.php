@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') — WarungKu</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         @media (min-width: 992px) {
@@ -56,7 +57,7 @@
             <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu">
                 <i class="bi bi-list fs-5"></i>
             </button>
-            <span class="fw-bold text-primary">WarungKu</span>
+            <img src="{{ asset('images/warungku-logo.png') }}" alt="WarungKu" class="app-logo">
         </div>
         <span class="badge bg-primary-subtle text-primary border border-primary-subtle text-truncate" style="max-width: 160px;">
             {{ auth()->user()->tenant->name }}
@@ -66,22 +67,17 @@
     {{-- Sidebar Navigasi Utama (Desktop & Offcanvas Mobile) --}}
     <aside class="offcanvas-lg offcanvas-start bg-white border-end sidebar-wrapper d-flex flex-column" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
         <div class="offcanvas-header border-bottom d-lg-none">
-            <h5 class="offcanvas-title fw-bold text-primary" id="sidebarMenuLabel">
-                <i class="bi bi-shop me-1"></i> WarungKu
+            <h5 class="offcanvas-title" id="sidebarMenuLabel">
+                <img src="{{ asset('images/warungku-logo.png') }}" alt="WarungKu" class="app-logo">
             </h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Tutup"></button>
         </div>
 
         {{-- Identitas Aplikasi & Nama Toko Aktif --}}
         <div class="p-3 border-bottom d-none d-lg-block">
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <div class="bg-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center">
-                    <i class="bi bi-shop fs-5"></i>
-                </div>
-                <div>
-                    <div class="fw-bold text-dark lh-1">WarungKu</div>
-                    <small class="text-muted" style="font-size: 0.75rem;">Sistem Kasir &amp; Stok</small>
-                </div>
+            <div class="mb-2">
+                <img src="{{ asset('images/warungku-logo.png') }}" alt="WarungKu" class="app-logo-lg">
+                <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Sistem Kasir &amp; Stok</small>
             </div>
             <div class="bg-light rounded-3 p-2 border mt-2">
                 <small class="text-muted d-block" style="font-size: 0.7rem;">TOKO AKTIF</small>

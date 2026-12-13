@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>@yield('title', 'WarungKu: kasir, kasbon, dan stok untuk warung kelontong')</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <meta name="description" content="Catat penjualan tunai dan kasbon di kasir. Stok ikut berkurang, sisa bon kelihatan, dan saran kulakan dihitung dari penjualan 7, 14, atau 30 hari terakhir.">
     <meta name="theme-color" content="#f8f9fa">
 
